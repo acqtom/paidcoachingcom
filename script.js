@@ -27,6 +27,16 @@ const COMPARISONS = [
     after: { label: "After", img: "/assets/compare/4-after-brem.png", fit: "contain", thin: true, bg: "#111111", caption: "After: $44,635 cash collected", text: "We built him a high-ticket mentorship around the result his members actually wanted, packaged and priced so it was worth it, then set up the marketing and sales process to sell it. Since launching, he’s collected $44,635." },
     inputs: [["$35", "Whop"]],
     outputs: [["$44K", "Cash collected", true]],
+  },  // Placeholder cards: swap in the client's photo, name, numbers, screenshots and story
+  {
+    card: { photo: "", who: "Client Name", meta: "Niche mentorship", metric: "$X Offer → $XXK In 1:1 Mentorships", blurb: "Placeholder: one or two sentences on where this client started, what we built with them, and what they’ve collected since launching." },
+    before: { label: "Before", ph: true },
+    after: { label: "After", ph: true },
+  },
+  {
+    card: { photo: "", who: "Client Name", meta: "Niche mentorship", metric: "$X Offer → $XXK In 1:1 Mentorships", blurb: "Placeholder: one or two sentences on where this client started, what we built with them, and what they’ve collected since launching." },
+    before: { label: "Before", ph: true },
+    after: { label: "After", ph: true },
   },
 ];
 
@@ -126,9 +136,13 @@ document.getElementById("year").textContent = new Date().getFullYear();
     <div class="story story--static">${cardInner(c)}
     </div>`).join("");
   function cardShots(c) {
-    const shots = [c.before, c.after].filter((x) => x && x.img);
+    const shots = [c.before, c.after].filter((x) => x && (x.img || x.ph));
     if (!shots.length) return "";
-    return `<span class="story__shots">${shots.map((x) => `
+    return `<span class="story__shots">${shots.map((x) => x.ph ? `
+        <span class="story__shot story__shot--ph">
+          <span class="story__shot-label">${x.label}</span>
+          <span class="story__ph-text">${x.label} screenshot coming soon</span>
+        </span>` : `
         <span class="story__shot"${x.bg ? ` style="background:${x.bg}"` : ""}>
           <span class="story__shot-label">${x.label}</span>
           <img src="${x.img}" alt="${c.card.who} ${x.label.toLowerCase()}: ${x.caption}" loading="lazy" />

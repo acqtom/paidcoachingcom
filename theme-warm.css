@@ -302,3 +302,6 @@ body { background: linear-gradient(180deg, #fdf4e9 0%, #fcefe1 100%); }
 .wall__col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
 .wall--js .wall__item { margin-bottom: 0; }
 @media (max-width: 760px) { .wall--more.wall--js, .wall__col { gap: 10px; } }
+/* Placeholder screenshots on client cards (until real ones are added) */
+.story__shot--ph { display: grid; place-items: center; min-height: 150px; background: #faf1e6; border: 2px dashed var(--line-2); }
+.story__ph-text { color: var(--muted, #73604f); font-size: 14px; font-weight: 600; text-align: center; padding: 0 16px; }
