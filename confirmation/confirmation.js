@@ -1,6 +1,6 @@
 // ---- Config ---------------------------------------------------------------
 // Area code / number your setters call or text from.
-const CALL_NUMBER = "(714)";
+const CALL_NUMBER = "+1 XXX";
 
 // Step 4 client results. Replace the bracketed placeholders with real numbers.
 // `tall: true` uses a vertical (9:16) player, for Reels/Shorts-style testimonials.
@@ -38,6 +38,18 @@ const CASES = [
       ["/assets/compare/4-after-brem.png", "Brem's dashboard after: $44,635 cash collected"],
     ],
     youtube: "", mp4: "",
+  },  // Placeholder cards: swap in the client's name, niche, result, screenshots and video
+  {
+    icon: "chart", name: "Client Name", tag: "Client Success Story",
+    desc: "Niche",
+    result: "$X offer → $XXK in 1:1 mentorships",
+    placeholder: true, youtube: "", mp4: "",
+  },
+  {
+    icon: "award", name: "Client Name", tag: "Client Success Story",
+    desc: "Niche",
+    result: "$X offer → $XXK in 1:1 mentorships",
+    placeholder: true, youtube: "", mp4: "",
   },
 ];
 
@@ -155,4 +167,40 @@ document.getElementById("cases").innerHTML = CASES.map((c) => `
     s.style.opacity = (0.25 + Math.random() * 0.6).toFixed(2);
     layer.appendChild(s);
   }
+})();
+
+// Proof board: place each screenshot in the shortest column, in page order,
+// so the highest-$ screenshots fill the top row and the columns end level.
+(() => {
+  const wall = document.querySelector(".wall--more");
+  if (!wall) return;
+  const items = [...wall.querySelectorAll(".wall__item")];
+  const gap = 0.04; // gap as a fraction of column width
+  let current = 0;
+  const count = () => (innerWidth <= 480 ? 1 : innerWidth <= 760 ? 2 : 3);
+  const layout = () => {
+    const n = count();
+    if (n === current) return;
+    current = n;
+    wall.classList.add("wall--js");
+    wall.textContent = "";
+    const cols = [], heights = [];
+    for (let i = 0; i < n; i++) {
+      const c = document.createElement("div");
+      c.className = "wall__col";
+      wall.appendChild(c);
+      cols.push(c);
+      heights.push(0);
+    }
+    items.forEach((item) => {
+      const img = item.querySelector("img");
+      const ratio = (+img.getAttribute("height") || 1) / (+img.getAttribute("width") || 1);
+      let k = 0;
+      for (let i = 1; i < n; i++) if (heights[i] < heights[k] - 0.001) k = i;
+      cols[k].appendChild(item);
+      heights[k] += ratio + gap;
+    });
+  };
+  layout();
+  addEventListener("resize", layout);
 })();
