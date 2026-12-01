@@ -270,3 +270,4 @@ body { background: linear-gradient(180deg, #fdf4e9 0%, #fcefe1 100%); }
 .hero + .section .stories { margin-top: 56px; }
 @media (max-width: 760px) { .hero + .section { padding-top: 80px; } .hero + .section .eyebrow { margin-bottom: 10px; } .hero + .section .stories { margin-top: 36px; } }
 .story__shot .story__shot-label { position: absolute; top: 6px; left: 6px; }
+.hero .vsl + .pill-row { margin-top: 22px; }

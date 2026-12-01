@@ -1,6 +1,6 @@
 // Same ids and order as APPLY_QUESTIONS in /apply-form.js
 const QUESTIONS = [["has_high_ticket_offer", "High-ticket offer right now?"], ["situation", "Current situation"], ["niche", "Niche and what they do (optional)"], ["contact", "Name, phone and email"], ["monthly_revenue", "Monthly revenue"], ["capital", "Capital + Submit"]];
-const BUTTONS = [["click_hero", "Under the video"], ["click_proof", "Under the proof cards"]];
+const BUTTONS = [["click_proof", "Under the proof cards"]];
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, ...kids) => {
   const n = document.createElement(tag);
