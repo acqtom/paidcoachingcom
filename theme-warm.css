@@ -317,3 +317,9 @@ body { background: linear-gradient(180deg, #fdf4e9 0%, #fcefe1 100%); }
   .stories:has(> .story:nth-child(5):last-child) .story__metric { white-space: normal; text-wrap: balance; }
   .stories:has(> .story:nth-child(5):last-child) > .story:nth-child(n+3) .story__metric { font-size: 23px; }
 }
+/* Laptop: card headlines always one line, scaled to the card width */
+@media (min-width: 1000px) {
+  .stories:has(> .story:nth-child(5):last-child) > .story { container-type: inline-size; }
+  .stories:has(> .story:nth-child(5):last-child) .story__metric { white-space: nowrap; font-size: min(26px, 4.6cqi); }
+  .stories:has(> .story:nth-child(5):last-child) > .story:nth-child(n+3) .story__metric { font-size: min(23px, 4.6cqi); }
+}
