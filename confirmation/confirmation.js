@@ -6,15 +6,6 @@ const CALL_NUMBER = "(714)";
 // `tall: true` uses a vertical (9:16) player, for Reels/Shorts-style testimonials.
 const CASES = [
   {
-    icon: "chart", name: "Stephen", tag: "Client Success Story",
-    desc: "Music production coach",
-    result: "$6K/month → $101K/month",
-    button: "Results Breakdown",
-    breakdown: [["Before", "$6K/month"], ["After", "$101.49K/month"], ["Average order value", "$500 → $4,000"]],
-    breakdownImg: "/assets/cases/stephen-breakdown.png",
-    youtube: "", mp4: "",
-  },
-  {
     icon: "grid", name: "Adriel", tag: "Client Success Story",
     desc: "Real Estate Educator",
     result: "0 sales → $100K in 90 days",
@@ -46,12 +37,6 @@ const CASES = [
       ["/assets/compare/4-before-brem.png", "Brem's Whop sales before"],
       ["/assets/compare/4-after-brem.png", "Brem's dashboard after: $44,635 cash collected"],
     ],
-    youtube: "", mp4: "",
-  },
-  {
-    icon: "cap", name: "Zyck", tag: "Client Success Story",
-    desc: "Drum chops and solo coaching",
-    result: "$19 e-books → $20K in 1:1 mentorships",
     youtube: "", mp4: "",
   },
 ];

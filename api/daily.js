@@ -17,7 +17,7 @@ function totals(f) {
   return { t: new Proxy(t, { get: (o, k) => o[k] || 0 }), bySrc };
 }
 const parse = (r) => { const f = {}; if (Array.isArray(r)) for (let j = 0; j < r.length; j += 2) f[r[j]] = Number(r[j + 1]); else for (const k in r || {}) f[k] = Number(r[k]); return f; };
-const BUTTONS = [["click_hero", "Under the video"], ["click_proof", "Under the proof cards"], ["click_framework", "Under the 3-part framework"]];
+const BUTTONS = [["click_hero", "Under the video"], ["click_proof", "Under the proof cards"]];
 const shift = (d, n) => new Date(new Date(d + "T12:00:00Z").getTime() + n * 864e5).toISOString().slice(0, 10);
 const clock = (sec) => Math.floor(sec / 60) + ":" + String(Math.floor(sec % 60)).padStart(2, "0");
 
