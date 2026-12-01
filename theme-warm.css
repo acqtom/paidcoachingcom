@@ -328,3 +328,6 @@ body { background: linear-gradient(180deg, #fdf4e9 0%, #fcefe1 100%); }
 .faq__answer strong { font-weight: 700; }
 /* Confirmation Step 1 title: same width as the video under it */
 .conf-hero .step { max-width: 836px; margin-left: auto; margin-right: auto; text-wrap: balance; }
+/* Confirmation case screenshots: never blown up past their real size, capped in height */
+.case__shot { width: auto; max-width: 100%; max-height: 240px; object-fit: contain; }
+@media (max-width: 760px) { .case__shot { max-height: 200px; } }
