@@ -294,3 +294,11 @@ body { background: linear-gradient(180deg, #fdf4e9 0%, #fcefe1 100%); }
   .wall--more .wall__item { margin-bottom: 10px; }
 }
 @media (max-width: 480px) { .wall--more { columns: 1; } }
+/* Proof board headline on one line (wraps on phones) */
+.proofboard__h { max-width: none; font-size: clamp(22px, 3.3vw, 40px); white-space: nowrap; }
+@media (max-width: 860px) { .proofboard__h { white-space: normal; text-wrap: balance; font-size: 27px; } }
+/* JS masonry: keeps biggest numbers across the top row */
+.wall--more.wall--js { display: flex; gap: 14px; columns: auto; align-items: flex-start; }
+.wall__col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.wall--js .wall__item { margin-bottom: 0; }
+@media (max-width: 760px) { .wall--more.wall--js, .wall__col { gap: 10px; } }

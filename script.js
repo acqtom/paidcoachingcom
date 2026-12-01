@@ -173,3 +173,39 @@ document.getElementById("year").textContent = new Date().getFullYear();
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && modal.classList.contains("is-open")) close(); });
 })();
 
+
+// Proof board: place each screenshot in the shortest column, in page order,
+// so the highest-$ screenshots fill the top row and the columns end level.
+(() => {
+  const wall = document.querySelector(".wall--more");
+  if (!wall) return;
+  const items = [...wall.querySelectorAll(".wall__item")];
+  const gap = 0.04; // gap as a fraction of column width
+  let current = 0;
+  const count = () => (innerWidth <= 480 ? 1 : innerWidth <= 760 ? 2 : 3);
+  const layout = () => {
+    const n = count();
+    if (n === current) return;
+    current = n;
+    wall.classList.add("wall--js");
+    wall.textContent = "";
+    const cols = [], heights = [];
+    for (let i = 0; i < n; i++) {
+      const c = document.createElement("div");
+      c.className = "wall__col";
+      wall.appendChild(c);
+      cols.push(c);
+      heights.push(0);
+    }
+    items.forEach((item) => {
+      const img = item.querySelector("img");
+      const ratio = (+img.getAttribute("height") || 1) / (+img.getAttribute("width") || 1);
+      let k = 0;
+      for (let i = 1; i < n; i++) if (heights[i] < heights[k] - 0.001) k = i;
+      cols[k].appendChild(item);
+      heights[k] += ratio + gap;
+    });
+  };
+  layout();
+  addEventListener("resize", layout);
+})();
