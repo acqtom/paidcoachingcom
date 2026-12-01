@@ -271,3 +271,13 @@ body { background: linear-gradient(180deg, #fdf4e9 0%, #fcefe1 100%); }
 @media (max-width: 760px) { .hero + .section { padding-top: 80px; } .hero + .section .eyebrow { margin-bottom: 10px; } .hero + .section .stories { margin-top: 36px; } }
 .story__shot .story__shot-label { position: absolute; top: 6px; left: 6px; }
 .hero .vsl + .pill-row { margin-top: 22px; }
+/* Proof wall: every result screenshot, masonry columns */
+.wall__eyebrow { margin-top: 56px; }
+.wall { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; margin-top: 18px; align-items: center; }
+.wall__item { grid-column: span 2; display: block; border-radius: 14px; overflow: hidden; border: 1px solid var(--line-2); background: #0d0d0d; box-shadow: 0 10px 26px rgba(120, 60, 20, 0.08); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.wall__item--wide { grid-column: span 4; }
+.wall__item--full { grid-column: 1 / -1; }
+.wall__item--mid { grid-column: 2 / span 4; }
+.wall__item:hover { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(120, 60, 20, 0.14); }
+.wall__item img { display: block; width: 100%; height: auto; }
+@media (max-width: 760px) { .wall { grid-template-columns: 1fr 1fr; gap: 10px; } .wall__item { grid-column: span 1; border-radius: 10px; } .wall__item--wide, .wall__item--full, .wall__item--mid { grid-column: 1 / -1; } .wall__eyebrow { margin-top: 40px; } }
