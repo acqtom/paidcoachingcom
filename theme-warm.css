@@ -334,3 +334,5 @@ body { background: linear-gradient(180deg, #fdf4e9 0%, #fcefe1 100%); }
 /* FAQ answer: brown arrow pointing at the answer */
 .faq__answer { display: flex; gap: 10px; align-items: flex-start; }
 .faq__answer::before { content: "→"; flex: none; color: var(--gold-text, #b4531f); font: 800 20px/1.15 var(--heading); }
+/* Hero VSL: at least 720px wide on laptops (it was sizing itself to fit above the fold, which made it tiny on shorter screens) */
+@media (min-width: 900px) { .hero .vsl { width: min(980px, max(720px, calc((100svh - 420px) * 16 / 9))); } }
