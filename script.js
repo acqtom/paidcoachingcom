@@ -30,8 +30,8 @@ const COMPARISONS = [
   },  // Placeholder cards: swap in the client's photo, name, numbers, screenshots and story
   {
     card: { photo: "", who: "Client Name", meta: "Niche mentorship", metric: "$X Offer → $XXK In 1:1 Mentorships", blurb: "Placeholder: one or two sentences on where this client started, what we built with them, and what they’ve collected since launching." },
-    before: { label: "Before", ph: true },
-    after: { label: "After", ph: true },
+    before: { label: "Before", img: "/assets/compare/5-before.png", fit: "contain", thin: true, bg: "#111111", caption: "Before: $5–$20 payments" },
+    after: { label: "After", img: "/assets/compare/5-after-38k.png", fit: "contain", thin: true, bg: "#111111", caption: "After: $38,415.14 cash collected" },
   },
   {
     card: { photo: "", who: "Client Name", meta: "Niche mentorship", metric: "$X Offer → $XXK In 1:1 Mentorships", blurb: "Placeholder: one or two sentences on where this client started, what we built with them, and what they’ve collected since launching." },

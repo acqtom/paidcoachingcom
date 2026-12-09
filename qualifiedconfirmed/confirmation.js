@@ -42,8 +42,13 @@ const CASES = [
   {
     icon: "chart", name: "Client Name", tag: "Client Success Story",
     desc: "Niche",
-    result: "$X offer → $XXK in 1:1 mentorships",
-    placeholder: true, youtube: "", mp4: "",
+    result: "$X offer → $38K in 1:1 mentorships",
+    placeholder: true, // video coming soon (keeps screenshots on the left)
+    shots: [
+      ["/assets/compare/5-before.png", "Before: $5–$20 payments"],
+      ["/assets/compare/5-after-38k.png", "After: $38,415.14 cash collected"],
+    ],
+    youtube: "", mp4: "",
   },
   {
     icon: "award", name: "Client Name", tag: "Client Success Story",
