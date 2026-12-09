@@ -40,8 +40,8 @@ const CASES = [
     youtube: "", mp4: "",
   },  // Placeholder cards: swap in the client's name, niche, result, screenshots and video
   {
-    icon: "chart", name: "Client Name", tag: "Client Success Story",
-    desc: "Niche",
+    icon: "chart", name: "Des", tag: "Client Success Story",
+    desc: "Sports Coaching",
     result: "$X offer → $38K in 1:1 mentorships",
     placeholder: true, // video coming soon (keeps screenshots on the left)
     shots: [
