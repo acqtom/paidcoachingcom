@@ -42,7 +42,7 @@ const CASES = [
   {
     icon: "chart", name: "Des", tag: "Client Success Story",
     desc: "Sports Coaching",
-    result: "$X offer → $38K in 1:1 mentorships",
+    result: "$20 community → $38K in 1:1 mentorships",
     placeholder: true, // video coming soon (keeps screenshots on the left)
     shots: [
       ["/assets/compare/5-before-2.png", "Before: $5–$20 payments"],
