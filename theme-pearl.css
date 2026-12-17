@@ -262,3 +262,8 @@ body { background: #fbf8f4; }
   background: var(--brown); box-shadow: 0 0 0 3px rgba(180, 83, 31, 0.18), 0 0 8px rgba(180, 83, 31, 0.6);
 }
 @media (max-width: 760px) { .hero .badge, .eyebrow { font-size: 13px; padding: 7px 13px 7px 11px; } }
+
+/* No pale strip between the hero glow and the white panel: the panel overlaps the bottom of the hero */
+.hero + .section { margin-top: -40px; z-index: 1; box-shadow: 0 -30px 80px -40px rgba(90, 45, 15, 0.18); }
+.hero.section { padding-bottom: 120px; }
+@media (max-width: 760px) { .hero + .section { margin-top: -26px; } .hero.section { padding-bottom: 80px; } }
