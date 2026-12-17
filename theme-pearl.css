@@ -1,0 +1,173 @@
+/* Pearl theme: clean SaaS layout (faint grid, soft glows, tight bold headlines, dot eyebrows,
+   flat pill buttons, white cards on rounded panels) in the brand's cream / brown colours.
+   Loaded last on every page. Delete the <link> to go back to the previous warm look. */
+
+:root {
+  --pearl: #f8f4ee;           /* page */
+  --pearl-2: #f3ece2;         /* deeper band */
+  --panel: #ffffff;           /* white sections and cards */
+  --ink: #1d140e;
+  --black: #1d140e;
+  --muted: #74675d;
+  --muted-2: #4a3d33;
+  --hair: rgba(70, 40, 20, 0.09);
+  --hair-2: rgba(70, 40, 20, 0.14);
+  --brown: #b4531f;
+  --brown-2: #d8874d;
+  --brown-deep: #8e3d12;
+  --gold: var(--brown);
+  --gold-text: var(--brown);
+  --blue: var(--brown);
+  --line: var(--hair);
+  --line-2: var(--hair-2);
+  --cream: #fbefe2;
+  --cream-line: #efd9c2;
+  --heading: "Inter Tight", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, sans-serif;
+  --card-shadow: 0 1px 2px rgba(60, 30, 10, 0.04), 0 14px 36px -16px rgba(90, 45, 15, 0.16);
+}
+
+/* ---- Page background: pearl with a faint grid and soft brown / peach glows ---- */
+body {
+  background-color: var(--pearl);
+  background-image:
+    radial-gradient(900px 620px at 12% -6%, rgba(180, 83, 31, 0.16), transparent 70%),
+    radial-gradient(800px 600px at 96% 18%, rgba(242, 180, 124, 0.30), transparent 70%),
+    linear-gradient(rgba(70, 40, 20, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(70, 40, 20, 0.045) 1px, transparent 1px);
+  background-size: auto, auto, 64px 64px, 64px 64px;
+  background-repeat: no-repeat, no-repeat, repeat, repeat;
+  color: var(--ink);
+  font-family: var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+.hero, .conf-hero { background: transparent; overflow: visible; }
+.hero::before, .conf-hero::before, .hero::after, .conf-hero::after { display: none; }
+
+/* ---- Type: tight, heavy, two-tone ---- */
+h1, h2, h3, .hero__title, .h2, .conf-title, .step, .proofboard__h {
+  font-family: var(--heading); font-weight: 700; letter-spacing: -0.042em; color: var(--ink);
+}
+.hero__title { font-weight: 800; letter-spacing: -0.048em; line-height: 1.02; }
+.h2 { line-height: 1.04; }
+h3 { letter-spacing: -0.025em; }
+.accent, .hero__title .accent, .hero__title .accent--blue, .h2 .accent, .proofboard__h .accent, .conf-title .hl, mark.hl {
+  color: var(--brown);
+  background: linear-gradient(92deg, var(--brown-deep) 0%, var(--brown) 45%, var(--brown-2) 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  font-style: normal; padding: 0;
+}
+.hero__sub .accent { background: none; -webkit-text-fill-color: currentColor; color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: rgba(180, 83, 31, 0.45); text-underline-offset: 4px; }
+.hero__sub, .lead { color: var(--muted); font-weight: 400; letter-spacing: -0.005em; }
+.hero__sub { font-size: 19px; line-height: 1.55; }
+
+/* ---- Eyebrows: small dot + text, no pill ---- */
+.eyebrow, .eyebrow--blue {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--brown); font: 500 14px/1 var(--body); letter-spacing: 0; text-transform: none;
+}
+.eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--brown); box-shadow: 0 0 0 3px rgba(180, 83, 31, 0.15); }
+.hero .badge {
+  display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; background: none; box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none; overflow: visible;
+  color: var(--brown); font: 500 14px/1.3 var(--body); letter-spacing: 0; text-transform: none;
+}
+.hero .badge .badge__alert { display: none; }
+.hero .badge::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--brown); box-shadow: 0 0 0 3px rgba(180, 83, 31, 0.15); }
+
+/* ---- Buttons: flat brown pill with a soft glow (no glass) ---- */
+.cta, .hero .cta, .audit-form .audit-form__submit.cta, .hero .apply .apply__next {
+  border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 999px;
+  background: linear-gradient(180deg, #c3622c 0%, var(--brown) 55%, #a4471a 100%);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  color: #fff; text-shadow: none; font-family: var(--body); font-weight: 600; letter-spacing: -0.01em;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 1px 2px rgba(90, 35, 5, 0.2), 0 12px 30px -10px rgba(180, 83, 31, 0.55);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+.cta::before, .cta::after { display: none; }
+.cta:hover, .hero .apply .apply__next:hover:not(:disabled) {
+  transform: translateY(-1px); filter: brightness(1.05); background: linear-gradient(180deg, #c3622c 0%, var(--brown) 55%, #a4471a 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 2px 4px rgba(90, 35, 5, 0.2), 0 18px 38px -12px rgba(180, 83, 31, 0.6);
+}
+.cta .cta__arrow { background: none; box-shadow: none; color: #fff; text-shadow: none; }
+.cta .cta__arrow::after { border-color: #fff; }
+
+/* ---- Pills and small tags: flat, hairline ---- */
+.guarantee-pill, .rating, .type-pill, .case__tag, .case summary {
+  border: 1px solid var(--hair-2); background: rgba(255, 255, 255, 0.75);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  box-shadow: 0 1px 2px rgba(60, 30, 10, 0.04);
+  color: var(--ink);
+}
+.guarantee-pill svg { stroke: var(--brown); }
+.type-pill, .case__tag, .case summary { color: var(--brown); }
+.hero .badge, .story__shot-label { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.story__shot-label { border: 0; background: var(--ink); color: #fff; box-shadow: none; font-weight: 600; letter-spacing: 0.06em; }
+.story__shot + .story__shot .story__shot-label { background: var(--brown); box-shadow: none; border: 0; }
+
+/* ---- Video: hairline frame on a brown glow ---- */
+.vsl {
+  border: 1px solid var(--hair-2); border-radius: 24px; background: #120c08;
+  box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.55), 0 40px 110px -30px rgba(180, 83, 31, 0.45), 0 18px 40px -20px rgba(60, 30, 10, 0.3);
+}
+@media (max-width: 760px) { .vsl { border-radius: 16px; box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.55), 0 24px 60px -24px rgba(180, 83, 31, 0.45); } }
+.vsl-ph { background: radial-gradient(120% 90% at 50% 40%, #fbeee0 0%, #f1dcc5 100%); }
+.vsl-ph svg { stroke: var(--brown); }
+.vsl-ph span { color: var(--muted-2); }
+
+/* ---- Sections: pearl hero, then a white rounded panel, then pearl again ---- */
+.hero + .section, .section--band, .promise, .promise-mini { background: var(--panel); }
+.hero + .section {
+  position: relative; border-radius: 40px 40px 0 0; margin-top: 40px;
+  box-shadow: 0 -1px 0 var(--hair), 0 -30px 80px -40px rgba(90, 45, 15, 0.18);
+}
+main:has(.conf-hero) > section:nth-of-type(even) { background: var(--panel); }
+.section--stats { background: transparent; }
+.footer { background: var(--pearl-2); border-top: 1px solid var(--hair); }
+@media (max-width: 760px) { .hero + .section { border-radius: 26px 26px 0 0; margin-top: 24px; } }
+
+/* ---- Cards: white, hairline border, soft lift ---- */
+.card, .panel, .story, .promise__card, .faq__card, .case, .audit-form, .audit-done, .invite, .result, .confirmed, .proofboard {
+  background: var(--panel); border: 1px solid var(--hair); border-radius: 22px; box-shadow: var(--card-shadow);
+}
+.hero + .section .story, .hero + .section .proofboard { background: #fbf8f4; }
+.story__metric, .case__result { font-family: var(--heading); letter-spacing: -0.03em; color: var(--brown); }
+.story__pfp { box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(180, 83, 31, 0.35); }
+.story__shot { background: #fff; border: 1px solid var(--hair); border-radius: 12px; }
+.story__shot--ph { background: #fbf6f0; border: 1.5px dashed var(--hair-2); }
+.wall__item { border: 1px solid var(--hair); border-radius: 14px; box-shadow: 0 1px 2px rgba(60, 30, 10, 0.05), 0 10px 26px -14px rgba(90, 45, 15, 0.22); }
+.proofboard { border-radius: 30px; }
+
+/* Icons and ticks */
+.steps__n, .num, .icon-box, .promise__icon, .confirmed__check { background: var(--brown); color: #fff; box-shadow: 0 8px 20px -8px rgba(180, 83, 31, 0.55); }
+.icon-box { border-radius: 12px; }
+
+/* ---- Big numbers: like the reference proof stats ---- */
+.team-stats strong { font-family: var(--heading); font-weight: 800; letter-spacing: -0.05em; color: var(--ink); }
+.team-stats > div { border-top: 1px solid var(--hair-2); }
+
+/* ---- Application form ---- */
+.apply__card { background: rgba(255, 255, 255, 0.92); border: 1px solid var(--hair-2); border-radius: 26px; box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.5), 0 30px 80px -30px rgba(180, 83, 31, 0.35); }
+.apply__bar { background: #f0e6da; }
+.apply__bar span { background: linear-gradient(90deg, var(--brown-deep), var(--brown), var(--brown-2)); }
+.apply__input, .apply__option span { border: 1px solid var(--hair-2); border-radius: 14px; }
+.apply__input:focus { border-color: var(--brown); box-shadow: 0 0 0 4px rgba(180, 83, 31, 0.12); }
+.apply__option:hover span { border-color: rgba(180, 83, 31, 0.45); }
+.apply__option input:checked + span { background: #fdf3e8; border-color: var(--brown); box-shadow: 0 0 0 3px rgba(180, 83, 31, 0.1); }
+
+/* ---- Confirmation pages ---- */
+.step__n { color: var(--brown); }
+.conf-title .hl, mark.hl { background-color: transparent; }
+.faq__answer { color: var(--ink); }
+
+/* ---- Popups ---- */
+.story-modal__panel, .tf-modal__panel { background: var(--pearl); }
+
+/* Spacing tweaks */
+.hero__title { letter-spacing: -0.04em; }
+.hero.section { padding-top: 64px; }
+@media (max-width: 760px) { .hero.section { padding-top: 36px; } .hero__title { letter-spacing: -0.035em; } }
+/* Hero label: keep the dot with the text when it wraps */
+.hero .badge { display: inline-block; text-align: center; }
+.hero .badge::before { display: inline-block; vertical-align: middle; margin: -2px 8px 0 0; }
+@media (max-width: 760px) { .hero__sub { font-size: 16px; } }
