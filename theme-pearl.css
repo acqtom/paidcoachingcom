@@ -349,3 +349,53 @@ body { background: #fbf8f4; }
   }
   .hero::after, .conf-hero::after { filter: blur(24px) saturate(115%); }
 }
+
+/* ===== Round 5: pearl + grid base, solid colour clouds laid OVER it ===== */
+.hero, .conf-hero { background: #fbf8f3; }
+.hero::before, .conf-hero::before {
+  background:
+    linear-gradient(rgba(120, 70, 35, 0.10) 1px, transparent 1px) center top / 64px 64px repeat,
+    linear-gradient(90deg, rgba(120, 70, 35, 0.10) 1px, transparent 1px) center top / 64px 64px repeat,
+    #fbf8f3;
+}
+.hero::after, .conf-hero::after {
+  inset: -160px -14% -120px -14%;
+  background:
+    /* deep brown, top-left */
+    radial-gradient(22% 30% at 10% 10%, #9a4417 0%, #9a4417 30%, rgba(154, 68, 23, 0) 100%),
+    /* burnt orange wrapping it */
+    radial-gradient(34% 44% at 16% 20%, #d9783b 0%, #d9783b 25%, rgba(217, 120, 59, 0) 100%),
+    /* creme halo around the warm side */
+    radial-gradient(48% 56% at 18% 26%, #f1dcc4 0%, #f1dcc4 35%, rgba(241, 220, 196, 0) 100%),
+    /* soft orange, right */
+    radial-gradient(26% 38% at 94% 30%, #e89a5c 0%, #e89a5c 25%, rgba(232, 154, 92, 0) 100%),
+    radial-gradient(40% 54% at 92% 34%, #f4dfc8 0%, #f4dfc8 35%, rgba(244, 223, 200, 0) 100%),
+    /* low brown, bottom-right */
+    radial-gradient(26% 26% at 86% 96%, #b9592a 0%, rgba(185, 89, 42, 0) 100%),
+    radial-gradient(40% 34% at 84% 96%, #efd6bb 0%, rgba(239, 214, 187, 0) 100%);
+  background-repeat: no-repeat;
+  filter: blur(60px);
+  opacity: 1;
+}
+@media (max-width: 760px) {
+  .hero::before, .conf-hero::before {
+    background:
+      linear-gradient(rgba(120, 70, 35, 0.10) 1px, transparent 1px) center top / 44px 44px repeat,
+      linear-gradient(90deg, rgba(120, 70, 35, 0.10) 1px, transparent 1px) center top / 44px 44px repeat,
+      #fbf8f3;
+  }
+  .hero::after, .conf-hero::after { inset: -100px -30% -80px -30%; filter: blur(40px); }
+}
+/* Round 5b: keep colour at the edges, pearl grid open in the centre */
+.hero::after, .conf-hero::after {
+  background:
+    radial-gradient(18% 26% at 6% 8%, #9a4417 0%, #9a4417 25%, rgba(154, 68, 23, 0) 100%),
+    radial-gradient(24% 36% at 9% 18%, #d9783b 0%, #d9783b 20%, rgba(217, 120, 59, 0) 100%),
+    radial-gradient(30% 46% at 8% 26%, #f1dcc4 0%, #f1dcc4 30%, rgba(241, 220, 196, 0) 100%),
+    radial-gradient(18% 30% at 97% 32%, #e48e4e 0%, #e48e4e 20%, rgba(228, 142, 78, 0) 100%),
+    radial-gradient(26% 42% at 96% 34%, #f4dfc8 0%, #f4dfc8 30%, rgba(244, 223, 200, 0) 100%),
+    radial-gradient(18% 22% at 6% 96%, #c46a34 0%, rgba(196, 106, 52, 0) 100%),
+    radial-gradient(22% 24% at 94% 98%, #b9592a 0%, rgba(185, 89, 42, 0) 100%),
+    radial-gradient(32% 30% at 92% 98%, #efd6bb 0%, rgba(239, 214, 187, 0) 100%);
+  background-repeat: no-repeat;
+}
