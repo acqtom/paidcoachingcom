@@ -399,3 +399,16 @@ body { background: #fbf8f4; }
     radial-gradient(32% 30% at 92% 98%, #efd6bb 0%, rgba(239, 214, 187, 0) 100%);
   background-repeat: no-repeat;
 }
+/* Round 5c: one soft tan tone everywhere, slightly see-through so the grid peeks through */
+.hero::after, .conf-hero::after {
+  background:
+    radial-gradient(20% 32% at 6% 14%, #e2a46e 0%, #e2a46e 20%, rgba(226, 164, 110, 0) 100%),
+    radial-gradient(30% 46% at 8% 24%, #f1dcc4 0%, #f1dcc4 30%, rgba(241, 220, 196, 0) 100%),
+    radial-gradient(18% 30% at 97% 32%, #e2a46e 0%, #e2a46e 20%, rgba(226, 164, 110, 0) 100%),
+    radial-gradient(26% 42% at 96% 34%, #f1dcc4 0%, #f1dcc4 30%, rgba(241, 220, 196, 0) 100%),
+    radial-gradient(18% 22% at 6% 96%, #e2a46e 0%, rgba(226, 164, 110, 0) 100%),
+    radial-gradient(22% 24% at 94% 98%, #e2a46e 0%, rgba(226, 164, 110, 0) 100%),
+    radial-gradient(32% 30% at 92% 98%, #f1dcc4 0%, rgba(241, 220, 196, 0) 100%);
+  background-repeat: no-repeat;
+  opacity: 0.82;
+}
