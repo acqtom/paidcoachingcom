@@ -34,8 +34,8 @@ const COMPARISONS = [
     after: { label: "After", img: "/assets/compare/5-after-38k.png", fit: "contain", thin: true, bg: "#111111", caption: "After: $38,415.14 cash collected" },
   },
   {
-    card: { photo: "", who: "Client Name", meta: "Niche mentorship", metric: "Stuck At $80K/Month → $100K In 2 Weeks", blurb: "He’d proven his mentorship sold, but he’d been stuck at the same revenue for months with no real system for getting new students. We built his acquisition engine with him: ads, a content plan aimed at his audience, and a sales process his calls actually close on. His monthly cash collected went from $80K/month to $180K–$200K/month." },
-    before: { label: "Before", ph: true },
+    card: { photo: "", who: "Client Name", meta: "Niche mentorship", metric: "Stuck At $73K/Month → $100K In 2 Weeks", blurb: "He’d proven his mentorship sold, but he’d been stuck at the same revenue for months with no real system for getting new students. We built his acquisition engine with him: ads, a content plan aimed at his audience, and a sales process his calls actually close on. His monthly cash collected went from $73K/month to $180K–$200K/month." },
+    before: { label: "Before", img: "/assets/compare/6-before-73k.png", fit: "contain", bg: "#ffffff", caption: "Before: $73,058.46 in a month" },
     after: { label: "After", ph: true },
   },
 ];
