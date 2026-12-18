@@ -53,7 +53,7 @@ const CASES = [
   {
     icon: "award", name: "Client Name", tag: "Client Success Story",
     desc: "Niche",
-    result: "$X offer → $XXK in 1:1 mentorships",
+    result: "Stuck at $80K/month → $100K in 2 weeks",
     placeholder: true, youtube: "", mp4: "",
   },
 ];
