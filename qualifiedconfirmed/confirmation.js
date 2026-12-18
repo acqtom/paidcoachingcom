@@ -53,10 +53,11 @@ const CASES = [
   {
     icon: "award", name: "Client Name", tag: "Client Success Story",
     desc: "Niche",
-    result: "Stuck at $73K/month → $100K in 2 weeks",
+    result: "Stuck at $73K/month → $140K/month",
     placeholder: true,
     shots: [
       ["/assets/compare/6-before-73k.png", "Before: $73,058.46 in a month"],
+      ["/assets/compare/6-after-140k.png", "After: $140,884.87 in a month"],
     ],
     youtube: "", mp4: "",
   },
