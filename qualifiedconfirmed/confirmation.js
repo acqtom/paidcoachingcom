@@ -51,8 +51,8 @@ const CASES = [
     youtube: "", mp4: "",
   },
   {
-    icon: "award", name: "Client Name", tag: "Client Success Story",
-    desc: "Niche",
+    icon: "award", name: "Blake Ryan", tag: "Client Success Story",
+    desc: "YouTube Mentorship + Software Access",
     result: "Stuck at $73K/month → $140K/month",
     placeholder: true,
     shots: [
