@@ -507,3 +507,4 @@ body:has(.hero) .team-stats.team-stats--bottom { max-width: var(--col); }
 .story--static:hover, .story:hover { transform: translateY(-3px); }
 @media (max-width: 760px) { .hero + .section .cta { display: flex; justify-content: center; width: 100%; box-sizing: border-box; } }
 @media (min-width: 761px) { .apply__card { padding-bottom: 22px; } }
+@media (max-width: 760px) { .hero .apply { margin-top: 48px; } }
