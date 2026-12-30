@@ -53,11 +53,11 @@ const CASES = [
   {
     icon: "award", name: "Blake Ryan", tag: "Client Success Story",
     desc: "YouTube Mentorship + Software Access",
-    result: "Stuck at $73K/month → $140K/month",
+    result: "Stuck at $73K/month → $155K/month",
     placeholder: true,
     shots: [
       ["/assets/compare/6-before-73k.png", "Before: $73,058.46 in a month"],
-      ["/assets/compare/6-after-140k.png", "After: $140,884.87 in a month"],
+      ["/assets/compare/6-after-155k.png", "After: $155,806.20 in a month"],
     ],
     youtube: "", mp4: "",
   },
