@@ -423,3 +423,20 @@ body { background: #fbf8f4; }
   .hero .hero__title { font-size: clamp(27px, 8.2vw, 34px); line-height: 1.06; }
   .hero__sub { font-size: 14.5px; line-height: 1.55; }
 }
+
+/* ===== Hero fits above the fold on every screen: eyebrow, headline, sub, VSL, pill ===== */
+@media (min-width: 761px) {
+  .hero.section { padding-top: clamp(18px, 4.2svh, 64px); }
+  .hero .hero__title { margin-top: clamp(10px, 2.2svh, 26px); font-size: clamp(24px, min(3.2vw, 5.3svh), 52px); max-width: 1120px; }
+  .hero .hero__sub { margin-top: clamp(8px, 1.6svh, 18px); font-size: clamp(14px, 2.2svh, 19px); max-width: 780px; }
+  .hero .vsl { margin-top: clamp(12px, 3svh, 34px); width: min(980px, 92vw, calc((100svh - 35svh - 112px) * 16 / 9)); }
+  .hero .vsl + .pill-row { margin-top: clamp(10px, 2svh, 22px); }
+  .hero .guarantee-pill { font-size: clamp(12px, 1.8svh, 14px); }
+}
+@media (max-width: 760px) {
+  .hero.section { padding-top: clamp(12px, 3svh, 36px); }
+  .hero .hero__title { margin-top: clamp(10px, 1.8svh, 18px); font-size: clamp(22px, min(8.2vw, 4.1svh), 34px); }
+  .hero .hero__sub { margin-top: clamp(6px, 1.4svh, 12px); font-size: clamp(13px, 1.85svh, 14.5px); }
+  .hero .vsl { margin-top: clamp(10px, 2svh, 18px); width: min(100%, calc((100svh - 55svh - 70px) * 16 / 9)); margin-left: auto; margin-right: auto; }
+  .hero .vsl + .pill-row { margin-top: clamp(8px, 1.6svh, 16px); }
+}
