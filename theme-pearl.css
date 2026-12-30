@@ -440,3 +440,70 @@ body { background: #fbf8f4; }
   .hero .vsl { margin-top: clamp(10px, 2svh, 18px); width: min(100%, calc((100svh - 55svh - 70px) * 16 / 9)); margin-left: auto; margin-right: auto; }
   .hero .vsl + .pill-row { margin-top: clamp(8px, 1.6svh, 16px); }
 }
+
+/* =====================================================================
+   LAYOUT SYSTEM (main page): two widths, three gaps, hero sized from screen height.
+   Every block uses --col or --col-text; every gap is --space-section, --space-head or --space-block.
+   ===================================================================== */
+:root {
+  --gutter: 24px;
+  --col: 960px;
+  --col-text: 720px;
+  --space-section: clamp(64px, 6.5vw, 96px);
+  --space-head: clamp(24px, 2.4vw, 32px);
+  --space-block: 40px;
+  --hero-w: min(960px, max(440px, calc((72svh - 100px) * 1.778)));
+  --hero-gap: clamp(16px, 4svh, 48px);
+}
+@media (max-width: 760px) { :root { --gutter: 12px; --hero-w: calc(100vw - 24px); --hero-gap: 24px; } }
+
+body:has(.hero) main > .section > .container, body:has(.hero) .footer > .container { max-width: calc(var(--col) + 2 * var(--gutter)); padding-left: var(--gutter); padding-right: var(--gutter); }
+.hero > .container { max-width: none; }
+
+/* ---- Hero ---- */
+.hero.section { padding-top: var(--hero-gap); padding-bottom: calc(var(--space-section) / 2); }
+.hero .badge { margin: 0; }
+.hero .hero__title { margin: clamp(10px, 2svh, 22px) auto 0; max-width: 30em; }
+.hero .hero__sub { margin: clamp(8px, 1.6svh, 16px) auto 0; max-width: 44em; }
+.hero .vsl { width: var(--hero-w); max-width: 100%; margin: clamp(12px, 2.6svh, 28px) auto 0; }
+.hero .vsl + .pill-row { margin-top: clamp(10px, 2svh, 20px); }
+.hero .apply { max-width: var(--hero-w); width: 100%; margin: var(--hero-gap) auto 0; }
+.hero .apply__wrap { margin-top: 0; }
+@media (min-width: 761px) {
+  .hero .hero__title { font-size: clamp(26px, calc(var(--hero-w) / 23.5), 41px); }
+  .hero .hero__sub { font-size: clamp(15px, 2.5svh, 18px); }
+}
+@media (max-width: 760px) {
+  .hero .hero__title { font-size: calc(7.5vw - 3px); max-width: none; }
+  .hero .hero__sub { font-size: calc(4.75vw - 3.1px); max-width: none; }
+}
+
+/* ---- Section gaps: content-to-content is always --space-section ---- */
+.hero + .section { margin-top: 0; padding-top: calc(var(--space-section) / 2); padding-bottom: 0; }
+.hero + .section .eyebrow { margin: 0; }
+.hero + .section .stories { margin-top: var(--space-head); }
+body:has(.hero) .section--stats { padding-top: var(--space-section); padding-bottom: 0; }
+body:has(.hero) .team-stats { max-width: var(--col); margin: 0 auto; padding-bottom: 0; }
+body:has(.hero) .footer { padding-top: var(--space-section); }
+body:has(.hero) .footer__legal { max-width: calc(var(--col) + 2 * var(--gutter)); }
+
+/* ---- Blocks: main column ---- */
+body:has(.hero) .stories, body:has(.hero) .stories:has(> .story:nth-child(5):last-child) { max-width: var(--col); width: auto; margin-left: auto; margin-right: auto; }
+body:has(.hero) .proofboard { max-width: var(--col); margin: var(--space-block) auto 0; }
+body:has(.hero) .proofboard__h { margin: 0; }
+body:has(.hero) .proofboard__h + .wall { margin-top: var(--space-head); }
+.hero + .section .cta { margin-top: var(--space-block); }
+
+/* Proof board rows (built by the masonry script): full-width alerts, 2-up tall screenshots on phones */
+.wall--more.wall--js { display: flex; flex-direction: column; gap: 14px; columns: auto; }
+.wall__row { display: flex; gap: 14px; align-items: flex-start; }
+.wall__row > .wall__item { flex: 1 1 auto; min-width: 0; }
+@media (max-width: 760px) { .wall--more.wall--js, .wall__row, .wall__col { gap: 8px; } }
+/* fixes from measurement */
+body:has(.hero) main > .hero.section > .container { max-width: none; }
+@media (min-width: 761px) { .hero .hero__title { font-size: clamp(26px, calc(var(--hero-w) / 22.2), 46px); } }
+body:has(.hero) .section.section--stats { padding-top: var(--space-section); padding-bottom: 0; }
+body:has(.hero) .team-stats.team-stats--bottom { max-width: var(--col); }
+.story--static:hover, .story:hover { transform: translateY(-3px); }
+@media (max-width: 760px) { .hero + .section .cta { display: flex; justify-content: center; width: 100%; box-sizing: border-box; } }
+@media (min-width: 761px) { .apply__card { padding-bottom: 22px; } }

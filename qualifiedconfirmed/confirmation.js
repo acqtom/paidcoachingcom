@@ -181,35 +181,54 @@ document.getElementById("cases").innerHTML = CASES.map((c) => `
 
 // Proof board: place each screenshot in the shortest column, in page order,
 // so the highest-$ screenshots fill the top row and the columns end level.
+// Phones: short wide screenshots (alerts, one-liners) stay full width so they're readable;
+// everything taller goes 2 across, so people can scan all the results quickly.
 (() => {
   const wall = document.querySelector(".wall--more");
   if (!wall) return;
   const items = [...wall.querySelectorAll(".wall__item")];
   const gap = 0.04; // gap as a fraction of column width
-  let current = 0;
-  const count = () => (innerWidth <= 480 ? 1 : innerWidth <= 760 ? 2 : 3);
-  const layout = () => {
-    const n = count();
-    if (n === current) return;
-    current = n;
-    wall.classList.add("wall--js");
-    wall.textContent = "";
-    const cols = [], heights = [];
-    for (let i = 0; i < n; i++) {
-      const c = document.createElement("div");
-      c.className = "wall__col";
-      wall.appendChild(c);
-      cols.push(c);
-      heights.push(0);
-    }
-    items.forEach((item) => {
-      const img = item.querySelector("img");
-      const ratio = (+img.getAttribute("height") || 1) / (+img.getAttribute("width") || 1);
+  const ratioOf = (item) => { const img = item.querySelector("img"); return (+img.getAttribute("height") || 1) / (+img.getAttribute("width") || 1); };
+  const row = () => { const r = document.createElement("div"); r.className = "wall__row"; wall.appendChild(r); return r; };
+  const masonry = (list, n) => {
+    const r = row(), cols = [], heights = [];
+    for (let i = 0; i < n; i++) { const c = document.createElement("div"); c.className = "wall__col"; r.appendChild(c); cols.push(c); heights.push(0); }
+    list.forEach((item) => {
       let k = 0;
       for (let i = 1; i < n; i++) if (heights[i] < heights[k] - 0.001) k = i;
       cols[k].appendChild(item);
-      heights[k] += ratio + gap;
+      heights[k] += ratioOf(item) + gap;
     });
+  };
+  let current = "";
+  const layout = () => {
+    const mode = innerWidth <= 760 ? "phone" : "desk";
+    if (mode === current) return;
+    current = mode;
+    wall.classList.add("wall--js");
+    wall.textContent = "";
+    if (mode === "desk") return masonry(items, 3);
+    // Pair up tall ones; if the two columns would end uneven, carry the overhang into the next group
+    const pairs = (list) => {
+      const h = [0, 0], cols = [[], []];
+      list.forEach((item) => { const k = h[1] < h[0] - 0.001 ? 1 : 0; cols[k].push(item); h[k] += ratioOf(item) + gap; });
+      const carry = [];
+      while (Math.abs(h[0] - h[1]) > 0.25) {
+        const k = h[0] > h[1] ? 0 : 1;
+        if (cols[k].length < 2) break;
+        const it = cols[k].pop(); h[k] -= ratioOf(it) + gap; carry.unshift(it);
+      }
+      masonry(cols[0].concat(cols[1]).sort((a, b) => items.indexOf(a) - items.indexOf(b)), 2);
+      return carry;
+    };
+    let buf = [];
+    items.forEach((item) => {
+      if (ratioOf(item) >= 0.42) return buf.push(item);
+      if (buf.length >= 2) buf = pairs(buf);
+      row().appendChild(item); // a lone tall one waits for a partner instead of sitting half-empty
+    });
+    while (buf.length >= 2) { const before = buf.length; buf = pairs(buf); if (buf.length >= before) { masonry(buf, 2); buf = []; } }
+    if (buf.length === 1) row().appendChild(buf[0]);
   };
   layout();
   addEventListener("resize", layout);
