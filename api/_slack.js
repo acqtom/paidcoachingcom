@@ -9,8 +9,8 @@ const HOOKS = {
 // Same ids and order as APPLY_QUESTIONS in /apply-form.js
 const QUESTIONS = [
   ["situation", "Which one sounds most like you?"],
-  ["monthly_revenue", "Monthly revenue right now"],
   ["niche", "What they teach, and who to"],
+  ["monthly_revenue", "Monthly revenue right now"],
   ["holding_back", "Biggest thing holding them back"],
   ["capital", "How much they could invest"],
   ["first_name", "First name"],
