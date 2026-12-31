@@ -34,9 +34,9 @@ const COMPARISONS = [
     after: { label: "After", img: "/assets/compare/5-after-38k.png", fit: "contain", thin: true, bg: "#111111", caption: "After: $38,415.14 cash collected" },
   },
   {
-    card: { photo: "/assets/clients/blake.jpg", who: "Blake Ryan", meta: "YouTube Mentorship + Software Access", metric: "Stuck At $73K/Month → $155K/Month", blurb: "He’d proven his mentorship sold, but he’d been stuck at the same revenue for months without understanding why he couldn’t scale. We built his sales engine from scratch: an AI DM system, sales operations to maximize every lead, and more content volume aimed at his best buyers. His monthly cash collected went from $73K/month to $155K/month, more than 2x." },
+    card: { photo: "/assets/clients/blake.jpg", who: "Blake Ryan", meta: "YouTube Mentorship + Software Access", metric: "Stuck At $73K/Month → $163K/Month", blurb: "He’d proven his mentorship sold, but he’d been stuck at the same revenue for months without understanding why he couldn’t scale. We built his sales engine from scratch: an AI DM system, sales operations to maximize every lead, and more content volume aimed at his best buyers. His monthly cash collected went from $73K/month to $163K/month, more than 2x." },
     before: { label: "Before", img: "/assets/compare/6-before-73k.png", fit: "contain", bg: "#ffffff", caption: "Before: $73,058.46 in a month" },
-    after: { label: "After", img: "/assets/compare/6-after-155k.png", fit: "contain", bg: "#ffffff", caption: "After: $155,806.20 in a month" },
+    after: { label: "After", img: "/assets/compare/6-after-163k.png", fit: "contain", bg: "#ffffff", caption: "After: $163,806.20 in a month" },
   },
 ];
 
