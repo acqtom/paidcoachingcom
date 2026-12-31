@@ -2,16 +2,17 @@
 // ---- Config ---------------------------------------------------------------
 // type: "choice" (pick one) | "long" (typed, Shift+Enter for a new line) | "name" | "phone" (with SMS consent) | "email"
 const APPLY_QUESTIONS = [
-  { id: "situation", type: "choice", label: "Which One Sounds Most Like You?", options: ["I sell a community, course or digital product", "I sell coaching but lower ticket", "I have a higher-priced offer, but it’s not selling how I want", "I don’t sell anything yet"] },
+  { id: "situation", type: "choice", label: "Which One Sounds Most Like You?", options: ["I sell a low-ticket community, course or digital product", "I sell low-ticket coaching", "I have a higher-priced offer, but it’s not selling how I want", "I don’t sell anything yet"] },
   { id: "monthly_revenue", type: "choice", label: "How Much Does Your Business Make A Month Right Now?", note: "This is 100% confidential. We only ask to help us prepare a strategy for your call.", options: ["Less than $5,000", "$5,000 to $10,000", "$10,000 to $20,000", "$20,000 to $50,000", "More than $50,000"] },
   { id: "niche", type: "long", label: "What Do You Teach, And Who Do You Teach It To?", placeholder: "e.g. I teach beginners how to flip houses." },
-  { id: "holding_back", type: "choice", label: "What’s The Biggest Thing Holding You Back Right Now?", options: ["I need too many customers just to make good money", "My income goes up and down every month", "I don’t know if people would pay thousands for what I teach", "Not enough people see what I sell"] },
+  { id: "holding_back", type: "choice", multi: true, label: "What’s The Biggest Thing Holding You Back Right Now?", note: "Pick all that apply.", options: ["I need too many customers just to make good money", "My income goes up and down every month", "I don’t know if people would pay thousands for what I teach", "I don’t know how to build and sell a high-ticket offer", "Not enough people see what I sell"] },
   { id: "capital", type: "choice", label: "If We’re A Good Fit, How Much Could You Invest In Growing Your Business Right Now?", options: ["0 - $1k", "$1k - $3k", "$3k - $6k", "$6k - $10k", "$10k+"], dq: ["0 - $1k"] },
   { id: "first_name", type: "name", label: "Where Can We Reach You? First, What’s Your First Name?" },
   { id: "phone", type: "phone", label: "What’s The Best Phone Number To Reach You?" },
   { id: "email", type: "email", label: "And What’s Your Email?" },
 ];
 // Any answer listed in a question's dq makes the applicant not qualified: they finish the form (details saved) but see no calendar
+const APPLY_MULTI_SEP = "; "; // multi-select answers are saved as one line, separated by this
 const APPLY_DQ_MESSAGE = "Thank you for applying. We’ll look over your answers and reach out if we can help.";
 const APPLY_ANSWER_IDS = APPLY_QUESTIONS.filter((q) => q.type === "choice" || q.type === "long").map((q) => q.id);
 const APPLY_CALENDLY_URL = "https://calendly.com/staff-paidcoaching/30min?hide_event_type_details=1&hide_gdpr_banner=1"; // calendar shown after Submit
@@ -109,14 +110,20 @@ const APPLY_PHONE_DIGITS = { US: [10, 10], CA: [10, 10], GB: [9, 10], AU: [9, 9]
 
   function choiceField(q, sync, go) {
     const group = el("div", "apply__options");
-    group.setAttribute("role", "radiogroup"); group.setAttribute("aria-labelledby", "apply-q");
+    group.setAttribute("role", q.multi ? "group" : "radiogroup"); group.setAttribute("aria-labelledby", "apply-q");
+    const picked = () => (answers[q.id] || "").split(APPLY_MULTI_SEP).filter(Boolean);
     q.options.forEach((opt, i) => {
       const lab = el("label", "apply__option"), input = el("input"), box = el("span"), key = el("i", "", String.fromCharCode(65 + i));
       key.setAttribute("aria-hidden", "true");
-      input.type = "radio"; input.name = q.id; input.value = opt; input.checked = answers[q.id] === opt;
-      input.addEventListener("change", () => { answers[q.id] = opt; sync(); });
+      input.type = q.multi ? "checkbox" : "radio"; input.name = q.id; input.value = opt;
+      input.checked = q.multi ? picked().includes(opt) : answers[q.id] === opt;
+      input.addEventListener("change", () => {
+        if (q.multi) answers[q.id] = q.options.filter((o) => o === opt ? input.checked : picked().includes(o)).join(APPLY_MULTI_SEP);
+        else answers[q.id] = opt;
+        sync();
+      });
       // tapping an answer moves on by itself (except on the last question, which needs Submit)
-      if (step < total - 1) box.addEventListener("click", () => { const at = step; setTimeout(() => { if (step === at) go(); }, 280); });
+      if (!q.multi && step < total - 1) box.addEventListener("click", () => { const at = step; setTimeout(() => { if (step === at) go(); }, 280); });
       box.append(key, el("em", "", opt)); lab.append(input, box); group.append(lab);
     });
     return group;

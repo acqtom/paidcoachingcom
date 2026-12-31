@@ -47,7 +47,7 @@ function score(l) {
   const revPts = /^Less than/i.test(rev) ? 0 : /^\$5,000/.test(rev) ? 1 : /^\$10,000/.test(rev) ? 2 : rev ? 3 : 0;
   s += revPts; why.push(`Revenue ${rev || "not given"}: +${revPts}`);
   const sit = l.situation || "";
-  const sitPts = /community, course|coaching but lower ticket/i.test(sit) ? 2 : /higher-priced offer/i.test(sit) ? 1 : 0;
+  const sitPts = /low-ticket community|low-ticket coaching|community, course|coaching but lower ticket/i.test(sit) ? 2 : /higher-priced offer/i.test(sit) ? 1 : 0;
   s += sitPts; why.push(`Situation (${sit || "no answer"}): +${sitPts}`);
   const niche = l.niche && l.niche.trim().length >= 3 ? 1 : 0;
   s += niche; why.push(`Told us what they teach: +${niche}`);
