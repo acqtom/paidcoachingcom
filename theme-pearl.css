@@ -510,3 +510,50 @@ body:has(.hero) .team-stats.team-stats--bottom { max-width: var(--col); }
 @media (max-width: 760px) { .hero .apply { margin-top: 48px; } }
 @media (max-width: 760px) { .apply__here { display: none; } }
 .promise__cards--one { grid-template-columns: 1fr; max-width: 360px; }
+
+/* =====================================================================
+   LAYOUT SYSTEM (confirmation pages): same widths, gaps and hero sizing as the main page
+   ===================================================================== */
+body:has(.conf-hero) main > .section > .container, body:has(.conf-hero) .footer > .container { max-width: calc(var(--col) + 2 * var(--gutter)); padding-left: var(--gutter); padding-right: var(--gutter); }
+body:has(.conf-hero) main > .conf-hero > .container { max-width: none; }
+
+/* Hero: badge, headline, Step 1, video all on the first screen */
+body:has(.conf-hero) .conf-hero.section { padding-top: var(--hero-gap); padding-bottom: calc(var(--space-section) / 2); }
+.conf-hero .confirmed { margin-top: 0; }
+.conf-hero .conf-title { margin: clamp(10px, 2svh, 22px) auto 0; max-width: 30em; line-height: 1.08; }
+.conf-hero .step { margin: clamp(8px, 1.8svh, 18px) auto 0; max-width: var(--hero-w); line-height: 1.25; }
+.conf-hero .vsl { width: var(--hero-w); max-width: 100%; margin: clamp(12px, 2.6svh, 28px) auto 0; }
+@media (min-width: 761px) {
+  .conf-hero .conf-title { font-size: clamp(26px, calc(var(--hero-w) / 24), 46px); }
+  .conf-hero .step { font-size: clamp(16px, 2.6svh, 22px); }
+}
+@media (max-width: 760px) {
+  .conf-hero .conf-title { font-size: calc(7.5vw - 3px); max-width: none; }
+  .conf-hero .step { font-size: calc(4.75vw - 1px); max-width: none; }
+}
+
+/* Sections: content-to-content is always --space-section; heading to content is --space-head */
+body:has(.conf-hero) main > .section:not(.conf-hero) { padding-top: calc(var(--space-section) / 2); padding-bottom: calc(var(--space-section) / 2); }
+body:has(.conf-hero) .footer { padding-top: calc(var(--space-section) / 2); }
+body:has(.conf-hero) main > .section:not(.conf-hero) .step { margin: 0 auto; max-width: var(--col); }
+body:has(.conf-hero) .step + .invite, body:has(.conf-hero) .step + .faq, body:has(.conf-hero) .step + .cases { margin-top: var(--space-head); }
+
+/* Blocks: main column */
+body:has(.conf-hero) .invite { max-width: var(--col); }
+body:has(.conf-hero) .faq { max-width: var(--col); margin-left: auto; margin-right: auto; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+body:has(.conf-hero) .cases { max-width: var(--col); margin-left: auto; margin-right: auto; gap: var(--space-block); }
+body:has(.conf-hero) .proofboard { max-width: var(--col); margin: var(--space-block) auto 0; }
+body:has(.conf-hero) .proofboard__h { margin: 0; }
+body:has(.conf-hero) .proofboard__h + .wall { margin-top: var(--space-head); }
+
+/* Guarantee: heading, 14px, text column, then the card in the text column */
+body:has(.conf-hero) .promise__icon { margin-top: 0; }
+body:has(.conf-hero) .promise__title { margin-top: 0; }
+body:has(.conf-hero) .promise .lead { margin: 14px auto 0; max-width: var(--col-text); }
+body:has(.conf-hero) .promise__cards { margin-top: var(--space-head); }
+body:has(.conf-hero) .promise__cards--one { max-width: var(--col-text); }
+
+/* Cards lift on hover */
+body:has(.conf-hero) .case, body:has(.conf-hero) .faq__card { transition: transform 0.18s ease, box-shadow 0.18s ease; }
+body:has(.conf-hero) .case:hover, body:has(.conf-hero) .faq__card:hover { transform: translateY(-3px); }
+body:has(.conf-hero) .step { text-wrap: balance; }
