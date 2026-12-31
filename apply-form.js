@@ -1,17 +1,22 @@
 // One-question-at-a-time application form (#apply-form), then a Calendly booking step
 // ---- Config ---------------------------------------------------------------
-// type: "choice" (pick one) | "long" (typed, Shift+Enter for a new line) | "contact" (name, phone, email, SMS consent)
+// type: "choice" (pick one) | "long" (typed, Shift+Enter for a new line) | "name" | "phone" (with SMS consent) | "email"
 const APPLY_QUESTIONS = [
-  { id: "has_high_ticket_offer", type: "choice", label: "Do You Have A High-Ticket Coaching / Consulting Offer Right Now?", options: ["Yes", "No - looking to start"] },
-  { id: "situation", type: "choice", label: "Which Best Describes Your Current Situation?", options: ["I’m currently selling a course/digital product and want to sell high ticket", "I have a personal brand but not many sales", "I have no brand and sell nothing right now"] },
-  { id: "niche", type: "long", optional: true, label: "What Niche Are You In, And What Do You Do?" },
-  { id: "contact", type: "contact", label: "How Can We Reach You?" },
-  { id: "monthly_revenue", type: "choice", label: "What Is Your Estimated Monthly Revenue?", note: "This is 100% confidential. We only ask to help us prepare a strategy for your call.", options: ["$0 - $10k/mo", "$10k - $20k/mo", "$20k - $50k/mo", "$50k - $150k/mo", "$150k - $500k/mo", "$500k - $1M/mo"] },
-  { id: "capital", type: "choice", label: "How Much Capital Do You Have To Build Your Mentorship And Sign Your First 5 Clients?", options: ["0 - $1k", "$1k - $3k", "$3k - $6k", "$6k - $10k", "$10k+"] },
+  { id: "situation", type: "choice", label: "Which One Sounds Most Like You?", options: ["I sell a community, course or digital product", "I sell coaching but lower ticket", "I have a higher-priced offer, but it’s not selling how I want", "I don’t sell anything yet"] },
+  { id: "monthly_revenue", type: "choice", label: "How Much Does Your Business Make A Month Right Now?", note: "This is 100% confidential. We only ask to help us prepare a strategy for your call.", options: ["Less than $5,000", "$5,000 to $10,000", "$10,000 to $20,000", "$20,000 to $50,000", "More than $50,000"] },
+  { id: "niche", type: "long", label: "What Do You Teach, And Who Do You Teach It To?", placeholder: "e.g. I teach beginners how to flip houses." },
+  { id: "holding_back", type: "choice", label: "What’s The Biggest Thing Holding You Back Right Now?", options: ["I need too many customers just to make good money", "My income goes up and down every month", "I don’t know if people would pay thousands for what I teach", "Not enough people see what I sell"] },
+  { id: "capital", type: "choice", label: "If We’re A Good Fit, How Much Could You Invest In Growing Your Business Right Now?", options: ["0 - $1k", "$1k - $3k", "$3k - $6k", "$6k - $10k", "$10k+"], dq: ["0 - $1k"] },
+  { id: "first_name", type: "name", label: "Where Can We Reach You? First, What’s Your First Name?" },
+  { id: "phone", type: "phone", label: "What’s The Best Phone Number To Reach You?" },
+  { id: "email", type: "email", label: "And What’s Your Email?" },
 ];
+// Any answer listed in a question's dq makes the applicant not qualified: they finish the form (details saved) but see no calendar
+const APPLY_DQ_MESSAGE = "Thank you for applying. We’ll look over your answers and reach out if we can help.";
+const APPLY_ANSWER_IDS = APPLY_QUESTIONS.filter((q) => q.type === "choice" || q.type === "long").map((q) => q.id);
 const APPLY_CALENDLY_URL = "https://calendly.com/staff-paidcoaching/30min?hide_event_type_details=1&hide_gdpr_banner=1"; // calendar shown after Submit
 const APPLY_WEBHOOK_URL = "/api/apply"; // saves answers for /dashboard → Form answers
-const APPLY_BOOKED_URL = "";   // page to open once a call is booked, e.g. "/confirmation"
+const APPLY_BOOKED_URL = "/qualifiedconfirmed";   // page to open once a call is booked
 const APPLY_START_PERCENT = 50; // progress bar starts here and reaches 100 at the booking step
 const APPLY_CONSENT_HTML = 'You agree to receive automated follow-up and reminder SMS messages with varying frequency from Helmbury LLC (Paidcoaching.com). Txt and data rates may apply. Reply STOP to end. Text HELP for help. Click for <a href="/tos" target="_blank" rel="noopener">Terms of Service</a>, <a href="/pp" target="_blank" rel="noopener">Privacy Policy</a>.';
 // ISO code, dial code (first one is the default)
@@ -44,10 +49,10 @@ const APPLY_PHONE_DIGITS = { US: [10, 10], CA: [10, 10], GB: [9, 10], AU: [9, 9]
     bar.style.width = p + "%"; pct.textContent = p + "%"; track.setAttribute("aria-valuenow", p);
   };
   const valid = (q) => {
-    if (q.type === "contact") {
-      const c = answers.contact;
-      return !!c.first_name.trim() && !!c.phone.trim() && !phoneProblem() && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c.email.trim());
-    }
+    const c = answers.contact;
+    if (q.type === "name") return !!c.first_name.trim();
+    if (q.type === "phone") return !!c.phone.trim() && !phoneProblem();
+    if (q.type === "email") return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c.email.trim());
     return !!q.optional || !!(answers[q.id] || "").trim();
   };
   // ---- Phone: formatting and checks ----
@@ -117,19 +122,20 @@ const APPLY_PHONE_DIGITS = { US: [10, 10], CA: [10, 10], GB: [9, 10], AU: [9, 9]
     return group;
   }
   function longField(q, sync, go) {
-    const t = el("textarea", "apply__input"); t.rows = 2; t.name = q.id; t.placeholder = "Type your answer here..."; t.value = answers[q.id] || "";
+    const t = el("textarea", "apply__input"); t.rows = 2; t.name = q.id; t.placeholder = q.placeholder || "Type your answer here..."; t.value = answers[q.id] || "";
     t.setAttribute("aria-labelledby", "apply-q");
     t.addEventListener("input", () => { answers[q.id] = t.value; sync(); });
     t.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); go(); } });
     const wrap = el("div"); wrap.append(t, el("p", "apply__hint", "Shift + Enter to make a line break"));
     return wrap;
   }
-  function contactField(sync) {
+  function contactField(sync, kind, go) {
     const c = answers.contact, wrap = el("div", "apply__contact");
     const field = (label, control) => { const l = el("label", "apply__field"); l.append(el("span", "apply__label", label), control); return l; };
     const text = (key, type, ph, ac) => {
       const i = el("input", "apply__input"); i.type = type; i.name = key; i.placeholder = ph; i.autocomplete = ac; i.value = c[key];
       i.addEventListener("input", () => { c[key] = i.value; sync(); });
+      i.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); go(); } });
       return i;
     };
     const sel = el("select", "apply__input apply__country"); sel.setAttribute("aria-label", "Country code"); sel.name = "country";
@@ -184,7 +190,9 @@ const APPLY_PHONE_DIGITS = { US: [10, 10], CA: [10, 10], GB: [9, 10], AU: [9, 9]
     const agree = el("label", "apply__agree"), box = el("input"); box.type = "checkbox"; box.name = "sms_consent"; box.checked = c.sms;
     box.addEventListener("change", () => { c.sms = box.checked; });
     agree.append(box, el("span", "", "I agree to receive transactional SMS (appointment confirmations, application/status updates)"));
-    wrap.append(field("First Name*", text("first_name", "text", "John", "given-name")), phoneWrap, field("Email*", text("email", "email", "name@example.com", "email")), legal, agree);
+    if (kind === "name") wrap.append(field("First Name*", text("first_name", "text", "John", "given-name")));
+    else if (kind === "phone") wrap.append(phoneWrap, legal, agree);
+    else wrap.append(field("Email*", text("email", "email", "name@example.com", "email")));
     return wrap;
   }
 
@@ -204,7 +212,7 @@ const APPLY_PHONE_DIGITS = { US: [10, 10], CA: [10, 10], GB: [9, 10], AU: [9, 9]
       if (step < total - 1) { step++; savePartial(); render(true); } else finish(next, error);
     };
     const error = el("p", "apply__error"); error.setAttribute("role", "alert"); error.hidden = true;
-    form.append(q.type === "choice" ? choiceField(q, sync, go) : q.type === "long" ? longField(q, sync, go) : contactField(sync));
+    form.append(q.type === "choice" ? choiceField(q, sync, go) : q.type === "long" ? longField(q, sync, go) : contactField(sync, q.type, go));
     const row = el("div", "apply__actions"); row.append(next);
     if (step > 0) {
       const back = el("button", "apply__back", "← Back"); back.type = "button";
@@ -216,7 +224,7 @@ const APPLY_PHONE_DIGITS = { US: [10, 10], CA: [10, 10], GB: [9, 10], AU: [9, 9]
     sync();
     stage.replaceChildren(form);
     if (focus) {
-      (form.querySelector("input[type=text], textarea") || title).focus({ preventScroll: true });
+      (form.querySelector("input[type=text], input[type=tel], input[type=email], textarea") || title).focus({ preventScroll: true });
       if (root.getBoundingClientRect().top < 0) root.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   }
@@ -225,8 +233,11 @@ const APPLY_PHONE_DIGITS = { US: [10, 10], CA: [10, 10], GB: [9, 10], AU: [9, 9]
   function savePartial() {
     if (!APPLY_WEBHOOK_URL || sent) return;
     const c = answers.contact, params = new URLSearchParams(location.search), p = { id: leadId, partial: true, stopped_at: APPLY_QUESTIONS[step].id };
-    ["has_high_ticket_offer", "situation", "niche", "monthly_revenue", "capital"].forEach((k) => { if (typeof answers[k] === "string" && answers[k].trim()) p[k] = answers[k]; });
-    if (APPLY_QUESTIONS.findIndex((x) => x.type === "contact") < step) Object.assign(p, { first_name: c.first_name.trim(), email: c.email.trim(), phone: fullPhone(), sms_consent: c.sms });
+    APPLY_ANSWER_IDS.forEach((k) => { if (typeof answers[k] === "string" && answers[k].trim()) p[k] = answers[k]; });
+    const past = (type) => APPLY_QUESTIONS.findIndex((x) => x.type === type) < step;
+    if (past("name")) p.first_name = c.first_name.trim();
+    if (past("phone")) Object.assign(p, { phone: fullPhone(), sms_consent: c.sms });
+    if (past("email")) p.email = c.email.trim();
     ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "ad_id", "fbclid"].forEach((k) => { if (params.get(k)) p[k] = params.get(k); });
     fetch(APPLY_WEBHOOK_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(p), keepalive: true }).catch(() => {});
   }
@@ -243,7 +254,9 @@ const APPLY_PHONE_DIGITS = { US: [10, 10], CA: [10, 10], GB: [9, 10], AU: [9, 9]
     }
     busy = true; btn.disabled = true;
     const c = answers.contact, params = new URLSearchParams(location.search);
-    const payload = { id: leadId, has_high_ticket_offer: answers.has_high_ticket_offer, situation: answers.situation, niche: answers.niche || "", first_name: c.first_name.trim(), phone: fullPhone(), email: c.email.trim(), sms_consent: c.sms, monthly_revenue: answers.monthly_revenue, capital: answers.capital, page: location.href, submitted_at: new Date().toISOString() };
+    const payload = { id: leadId, first_name: c.first_name.trim(), phone: fullPhone(), email: c.email.trim(), sms_consent: c.sms, page: location.href, submitted_at: new Date().toISOString() };
+    APPLY_ANSWER_IDS.forEach((k) => { payload[k] = answers[k] || ""; });
+    const qualified = !APPLY_QUESTIONS.some((q) => q.dq && q.dq.includes(answers[q.id]));
     ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "ad_id", "fbclid"].forEach((k) => { if (params.get(k)) payload[k] = params.get(k); });
     if (APPLY_WEBHOOK_URL && !sent) {
       const save = async () => {
@@ -259,8 +272,9 @@ const APPLY_PHONE_DIGITS = { US: [10, 10], CA: [10, 10], GB: [9, 10], AU: [9, 9]
       }
     }
     tell("submitted");
-    if (typeof fbq === "function") fbq("track", "Lead");
+    if (qualified && typeof fbq === "function") fbq("track", "Lead"); // only qualified applicants count as a Lead
     progress(total);
+    if (!qualified) { done = true; num.textContent = "Done"; stage.replaceChildren(el("h3", "apply__q", "Thank You For Applying"), el("p", "apply__note", APPLY_DQ_MESSAGE)); return; }
     if (!APPLY_CALENDLY_URL) { num.textContent = "Done"; stage.replaceChildren(el("h3", "apply__q", "Got It, Thanks!"), el("p", "apply__note", "We’ve received your application and will be in touch shortly.")); return; }
     num.textContent = "Last Step";
     const url = new URL(APPLY_CALENDLY_URL);
@@ -272,12 +286,12 @@ const APPLY_PHONE_DIGITS = { US: [10, 10], CA: [10, 10], GB: [9, 10], AU: [9, 9]
     root.scrollIntoView({ behavior: "smooth", block: "start" });
   }
   // Tell /api/dropoff where someone left (for the Slack drop-off channel). Contact details are never sent from here.
-  let reported = false, booked = false, startedAt = 0;
+  let reported = false, booked = false, done = false, startedAt = 0;
   root.addEventListener("click", () => { startedAt = startedAt || Date.now(); }, { once: true });
   addEventListener("pagehide", () => {
-    if (reported || booked) return;
+    if (reported || booked || done) return;
     const q = APPLY_QUESTIONS[step], given = {};
-    ["has_high_ticket_offer", "situation", "niche", "monthly_revenue", "capital"].forEach((k) => { if (typeof answers[k] === "string" && answers[k].trim()) given[k] = answers[k]; });
+    APPLY_ANSWER_IDS.forEach((k) => { if (typeof answers[k] === "string" && answers[k].trim()) given[k] = answers[k]; });
     let data;
     if (sent) data = { step: "calendar", id: leadId };
     else if (step > 0 && !busy) data = { step: q.id, answers: given };

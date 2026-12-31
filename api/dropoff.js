@@ -1,6 +1,6 @@
 // Called by the form when someone leaves part-way. Answers before the contact step are anonymous.
 const { redis, ipKey, body, sameOrigin, send } = require("./_lib");
-const { post, section, fields, context, esc, cut, QUESTIONS } = require("./_slack");
+const { post, section, fields, context, esc, cut, QUESTIONS, CONTACT_IDS } = require("./_slack");
 const IDS = QUESTIONS.map((q) => q[0]);
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 
@@ -33,12 +33,12 @@ module.exports = async (req, res) => {
     }
 
     const i = IDS.indexOf(step), a = b.answers && typeof b.answers === "object" ? b.answers : {};
-    const given = QUESTIONS.slice(0, i).filter(([id]) => id !== "contact" && typeof a[id] === "string" && a[id].trim()).map(([id, q]) => [q, cut(a[id].trim(), 300)]);
+    const given = QUESTIONS.slice(0, i).filter(([id]) => !CONTACT_IDS.includes(id) && typeof a[id] === "string" && a[id].trim()).map(([id, q]) => [q, cut(a[id].trim(), 300)]);
     if (!i) return send(res, 204); // must have answered at least question 1
     await post("dropoff", `Dropped off at question ${i + 1}`, [
       section(`:door: *Dropped off at question ${i + 1}:* ${esc(QUESTIONS[i][1])}`),
       ...(given.length ? [fields(given.map(([q, v]) => [q, v]))] : []),
-      context(where + (i > 3 ? "  ·  Contact details aren’t sent until they submit" : "")),
+      context(where + (CONTACT_IDS.includes(step) ? "  ·  Their name/phone saved so far is under Form answers on the dashboard" : "")),
     ]);
     return send(res, 204);
   } catch (e) { console.error(e); return send(res, 503); }

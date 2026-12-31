@@ -1,5 +1,5 @@
 // Same ids and order as APPLY_QUESTIONS in /apply-form.js
-const QUESTIONS = [["has_high_ticket_offer", "High-ticket offer right now?"], ["situation", "Current situation"], ["niche", "Niche and what they do (optional)"], ["contact", "Name, phone and email"], ["monthly_revenue", "Monthly revenue"], ["capital", "Capital + Submit"]];
+const QUESTIONS = [["situation", "Which one sounds like you"], ["monthly_revenue", "Monthly revenue"], ["niche", "What they teach"], ["holding_back", "Biggest blocker"], ["capital", "Could invest"], ["first_name", "First name"], ["phone", "Phone"], ["email", "Email + Submit"]];
 const BUTTONS = [["click_proof", "Under the proof cards"]];
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, ...kids) => {
@@ -245,7 +245,7 @@ async function loadStats() {
 
 // ---- Form answers
 const STEP_NAMES = Object.fromEntries(QUESTIONS.map(([id], i) => [id, "Q" + (i + 1)]));
-const COLS = [["at", "Last activity"], ["status", "Status"], ["first_name", "Name"], ["email", "Email"], ["phone", "Phone"], ["booked_at", "Booked"], ["monthly_revenue", "Revenue"], ["capital", "Capital"], ["has_high_ticket_offer", "High-ticket offer"], ["situation", "Situation"], ["niche", "Niche"], ["sms_consent", "SMS consent"], ["utm_source", "Source"], ["utm_campaign", "Campaign"], ["utm_content", "Ad"]];
+const COLS = [["at", "Last activity"], ["status", "Status"], ["first_name", "Name"], ["email", "Email"], ["phone", "Phone"], ["booked_at", "Booked"], ["monthly_revenue", "Revenue"], ["qualified", "Qualified"], ["capital", "Could invest"], ["situation", "Situation"], ["holding_back", "Blocker"], ["niche", "Teaches"], ["sms_consent", "SMS consent"], ["utm_source", "Source"], ["utm_campaign", "Campaign"], ["utm_content", "Ad"]];
 const when = (s) => (s ? new Date(s).toLocaleString([], { dateStyle: "medium", timeStyle: "short" }) : "");
 function found() {
   const q = $("search").value.trim().toLowerCase();
@@ -280,6 +280,7 @@ function renderLeads() {
       else if (k === "booked_at" && l.partial) v = "";
       else if (k === "booked_at") v = el("span", v ? "tag tag--yes" : "tag", v ? "✓ Booked" : "Not booked");
       else if (k === "sms_consent") v = v ? "Yes" : "No";
+      else if (k === "qualified") v = l.partial || v === undefined ? "" : v ? "Yes" : "No";
       else if (k === "email" || k === "phone") {
         const a = el("a", "", v);
         a.href = k === "email" ? "mailto:" + encodeURIComponent(v).replace("%40", "@") : "tel:" + v.replace(/[^\d+]/g, "");
@@ -318,7 +319,7 @@ $("csv").addEventListener("click", () => {
     if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; // stops spreadsheets running text as a formula
     return '"' + v.replace(/"/g, '""') + '"';
   };
-  const lines = [COLS.map((c) => cell(c[1]))].concat(found().map((l) => COLS.map(([k]) => cell(k === "sms_consent" ? (l[k] ? "Yes" : "No") : k === "status" ? (l.partial ? "Partial: stopped at " + (STEP_NAMES[l.stopped_at] || "?") : "Submitted") : l[k]))));
+  const lines = [COLS.map((c) => cell(c[1]))].concat(found().map((l) => COLS.map(([k]) => cell(k === "sms_consent" ? (l[k] ? "Yes" : "No") : k === "qualified" ? (l.partial || l[k] === undefined ? "" : l[k] ? "Yes" : "No") : k === "status" ? (l.partial ? "Partial: stopped at " + (STEP_NAMES[l.stopped_at] || "?") : "Submitted") : l[k]))));
   const a = el("a");
   a.href = URL.createObjectURL(new Blob(["﻿" + lines.map((r) => r.join(",")).join("\r\n")], { type: "text/csv" }));
   a.download = "form-answers.csv";

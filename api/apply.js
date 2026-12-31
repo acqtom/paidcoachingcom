@@ -1,9 +1,10 @@
 // Saves one application (or a partial one after each answered question), or marks it as booked. Writing only; reading needs the dashboard login (api/leads.js).
 const { redis, ipKey, body, sameOrigin, send } = require("./_lib");
 const slack = require("./_slack");
+const crm = require("./_close");
 const STEPS = slack.QUESTIONS.map((q) => q[0]);
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
-const FIELDS = { first_name: 100, email: 200, phone: 30, has_high_ticket_offer: 200, situation: 200, niche: 2000, monthly_revenue: 100, capital: 100, utm_source: 200, utm_medium: 200, utm_campaign: 200, utm_content: 200, utm_term: 200, ad_id: 100, fbclid: 500 };
+const FIELDS = { first_name: 100, email: 200, phone: 30, holding_back: 200, situation: 200, niche: 2000, monthly_revenue: 100, capital: 100, utm_source: 200, utm_medium: 200, utm_campaign: 200, utm_content: 200, utm_term: 200, ad_id: 100, fbclid: 500 };
 
 module.exports = async (req, res) => {
   if (req.method !== "POST") return send(res, 405);
@@ -18,7 +19,7 @@ module.exports = async (req, res) => {
       const [raw] = await redis([["GET", "lead:" + b.id]]);
       if (raw) {
         const [isNew] = await redis([["HSETNX", "leads:booked", b.id, new Date().toISOString()]]);
-        if (isNew) await slack.booked(typeof raw === "string" ? JSON.parse(raw) : raw);
+        if (isNew) { const l = typeof raw === "string" ? JSON.parse(raw) : raw; await Promise.all([slack.booked(l), crm.noteBooked(l.close_id)]); }
       }
       return send(res, 204);
     }
@@ -37,8 +38,10 @@ module.exports = async (req, res) => {
     }
     if (!lead.first_name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email || "") || !lead.phone) return send(res, 400);
     if (prev) lead.started = prev.started || prev.at;
+    lead.qualified = slack.qualified(lead);
     await redis([["SET", "lead:" + b.id, JSON.stringify(lead)], ["ZADD", "leads", Date.now(), b.id]]);
-    await slack.newLead(lead);
+    const [, closeId] = await Promise.all([slack.newLead(lead), crm.createLead(lead, lead.qualified, slack.score(lead))]);
+    if (closeId) { lead.close_id = closeId; await redis([["SET", "lead:" + b.id, JSON.stringify(lead)]]); }
     return send(res, 204);
   } catch (e) { console.error(e); return send(res, 503); }
 };

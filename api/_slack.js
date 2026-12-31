@@ -8,13 +8,16 @@ const HOOKS = {
 };
 // Same ids and order as APPLY_QUESTIONS in /apply-form.js
 const QUESTIONS = [
-  ["has_high_ticket_offer", "Do you have a high-ticket offer right now?"],
-  ["situation", "Which best describes your current situation?"],
-  ["niche", "What niche are you in, and what do you do?"],
-  ["contact", "Name, phone and email"],
-  ["monthly_revenue", "Estimated monthly revenue"],
-  ["capital", "Capital to build the mentorship (then Submit)"],
+  ["situation", "Which one sounds most like you?"],
+  ["monthly_revenue", "Monthly revenue right now"],
+  ["niche", "What they teach, and who to"],
+  ["holding_back", "Biggest thing holding them back"],
+  ["capital", "How much they could invest"],
+  ["first_name", "First name"],
+  ["phone", "Phone number"],
+  ["email", "Email (then Submit)"],
 ];
+const CONTACT_IDS = ["first_name", "phone", "email"];
 
 // Escape text so it can't ping @channel or break formatting
 const esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -41,18 +44,18 @@ function score(l) {
   const why = [];
   let s = 0;
   const rev = l.monthly_revenue || "";
-  const revPts = /^\$0/.test(rev) ? 0 : /^\$10k/.test(rev) ? 1 : /^\$20k/.test(rev) ? 2 : rev ? 3 : 0;
+  const revPts = /^Less than/i.test(rev) ? 0 : /^\$5,000/.test(rev) ? 1 : /^\$10,000/.test(rev) ? 2 : rev ? 3 : 0;
   s += revPts; why.push(`Revenue ${rev || "not given"}: +${revPts}`);
-  const offer = /^yes/i.test(l.has_high_ticket_offer || "") ? 1 : 0;
-  s += offer; why.push(`High-ticket offer now (${l.has_high_ticket_offer || "no answer"}): +${offer}`);
   const sit = l.situation || "";
-  const sitPts = /currently selling/i.test(sit) ? 2 : /personal brand/i.test(sit) ? 1 : 0;
-  s += sitPts; why.push(`Situation: +${sitPts}`);
+  const sitPts = /community, course|coaching but lower ticket/i.test(sit) ? 2 : /higher-priced offer/i.test(sit) ? 1 : 0;
+  s += sitPts; why.push(`Situation (${sit || "no answer"}): +${sitPts}`);
   const niche = l.niche && l.niche.trim().length >= 3 ? 1 : 0;
-  s += niche; why.push(`Answered the niche question: +${niche}`);
+  s += niche; why.push(`Told us what they teach: +${niche}`);
+  const hold = l.holding_back ? 1 : 0;
+  s += hold; why.push(`Biggest blocker (${l.holding_back || "no answer"}): +${hold}`);
   const cap = l.capital || "";
   const capPts = /^\$3k/.test(cap) ? 2 : /^\$(6k|10k)/.test(cap) ? 3 : /^\$1k/.test(cap) ? 1 : 0;
-  s += capPts; why.push(`Capital ${cap || "not given"}: +${capPts}`);
+  s += capPts; why.push(`Could invest ${cap || "not given"}: +${capPts}`);
   const label = s >= 7 ? "🔥 Hot" : s >= 4 ? "🟠 Warm" : "🔵 Cold";
   return { score: s, label, why };
 }
@@ -60,12 +63,12 @@ function score(l) {
 function leadMessages(l) {
   const sc = score(l), who = esc(l.first_name);
   const contact = [["Email", l.email], ["Phone", l.phone]];
-  const answers = [["High-ticket offer now", l.has_high_ticket_offer], ["Situation", l.situation], ["Monthly revenue", l.monthly_revenue], ["Capital", l.capital], ["SMS consent", l.sms_consent ? "Yes" : "No"]];
+  const answers = [["Qualified", qualified(l) ? "Yes" : "No (no calendar shown)"], ["Situation", l.situation], ["Monthly revenue", l.monthly_revenue], ["Holding them back", l.holding_back], ["Could invest", l.capital], ["SMS consent", l.sms_consent ? "Yes" : "No"]];
   return {
     lead: [`New application: ${l.first_name}`, [
       section(`:inbox_tray: *New application: ${who}*  ·  ${sc.label} (${sc.score}/10)`),
       fields([...contact, ...answers]),
-      ...(l.niche ? [section("*Niche and what they do*\n" + esc(cut(l.niche, 1500)))] : []),
+      ...(l.niche ? [section("*What they teach, and who to*\n" + esc(cut(l.niche, 1500)))] : []),
       context(source(l)),
     ]],
     score: [`${sc.label} lead (${sc.score}/10): ${l.first_name}`, [
@@ -87,4 +90,4 @@ async function booked(l) {
     context(source(l) + "  ·  Call time is in Calendly"),
   ]);
 }
-module.exports = { qualified, post, section, fields, context, esc, cut, score, newLead, booked, source, QUESTIONS, HOOKS };
+module.exports = { CONTACT_IDS, qualified, post, section, fields, context, esc, cut, score, newLead, booked, source, QUESTIONS, HOOKS };
