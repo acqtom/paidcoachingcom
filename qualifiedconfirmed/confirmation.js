@@ -152,7 +152,6 @@ const hasVideo = (c) => c.vturb || c.youtube || c.mp4 || c.placeholder;
 document.getElementById("cases").innerHTML = CASES.map((c) => `
   <article class="case">
     <div>
-      ${icon(c.icon)}
       <div class="case__title"><h3>${c.name}</h3>${c.tag ? `<span class="case__tag">${c.tag}</span>` : ""}</div>
       <p class="case__desc">${c.desc}</p>
       <p class="case__result">${c.result}</p>
