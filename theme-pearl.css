@@ -557,3 +557,7 @@ body:has(.conf-hero) .promise__cards--one { max-width: var(--col-text); }
 body:has(.conf-hero) .case, body:has(.conf-hero) .faq__card { transition: transform 0.18s ease, box-shadow 0.18s ease; }
 body:has(.conf-hero) .case:hover, body:has(.conf-hero) .faq__card:hover { transform: translateY(-3px); }
 body:has(.conf-hero) .step { text-wrap: balance; }
+@media (max-width: 760px) {
+  .guarantee-pill .pill-dash { display: none; }
+  .guarantee-pill .pill-more { display: block; }
+}
